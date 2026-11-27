@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-labelledby="t d" font-family="'Benton Sans','BentonSans','Public Sans','Helvetica Neue',Arial,sans-serif">
+  <title id="t">tiny-gpt-cpu: a small GPT with a gradient check and a speed check</title>
+  <desc id="d">Layer stack showing two-digit sums entering as text, then token and position embeddings, attention and MLP blocks, a final LayerNorm and output head, and a loss counted on answer digits only, with a gradient check beside the blocks and a FLOPs check beside the training step.</desc>
+  <defs>
+    <marker id="dg-arrow-copper" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto">
+      <polygon points="0 0, 12 5, 0 10" fill="#A8481B"/>
+    </marker>
+    <marker id="dg-arrow-navy" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto">
+      <polygon points="0 0, 12 5, 0 10" fill="#0A2942"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="640" fill="#F5F7FA"/>
+
+  <!-- title block -->
+  <text x="40" y="36" font-size="16" font-weight="700" letter-spacing="0.12em" fill="#4C5A6B">TINY-GPT-CPU</text>
+  <text x="40" y="72" font-size="28" font-weight="700" fill="#0A2942">A small GPT in NumPy: train it, check it, time it</text>
+
+  <!-- forward direction indicator, left margin -->
+  <text x="100" y="132" font-size="16" fill="#4C5A6B" text-anchor="middle">forward</text>
+  <line x1="100" y1="148" x2="100" y2="496" stroke="#0A2942" stroke-width="2" marker-end="url(#dg-arrow-navy)"/>
+
+  <!-- connectors, drawn before boxes -->
+  <line x1="880" y1="312" x2="800" y2="312" stroke="#A8481B" stroke-width="2" marker-end="url(#dg-arrow-copper)"/>
+  <line x1="880" y1="472" x2="800" y2="472" stroke="#A8481B" stroke-width="2" marker-end="url(#dg-arrow-copper)"/>
+
+  <!-- arrow label masks and labels, on open canvas between stack and side nodes -->
+  <rect x="804" y="284" width="72" height="20" rx="2" fill="#F5F7FA"/>
+  <text x="840" y="299" font-size="16" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" fill="#A8481B" text-anchor="middle">CHECKS</text>
+  <rect x="804" y="444" width="72" height="20" rx="2" fill="#F5F7FA"/>
+  <text x="840" y="459" font-size="16" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" fill="#A8481B" text-anchor="middle">TIMES</text>
+
+  <!-- layer stack: five full-width bands, x 160 to 800 -->
+  <rect x="160" y="112" width="640" height="400" rx="6" fill="#FFFFFF" stroke="#77859A" stroke-width="1.5"/>
+  <line x1="160" y1="192" x2="800" y2="192" stroke="#D5DCE5" stroke-width="1"/>
+  <line x1="160" y1="272" x2="800" y2="272" stroke="#D5DCE5" stroke-width="1"/>
+  <line x1="160" y1="352" x2="800" y2="352" stroke="#D5DCE5" stroke-width="1"/>
+  <line x1="160" y1="432" x2="800" y2="432" stroke="#D5DCE5" stroke-width="1"/>
+
+  <!-- row 1: data -->
+  <text x="176" y="148" font-size="16" font-weight="700" letter-spacing="0.08em" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" fill="#0A2942">01</text>
+  <text x="232" y="148" font-size="20" font-weight="700" fill="#0A2942">Two-digit sums as text</text>
+  <text x="784" y="148" font-size="16" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" fill="#4C5A6B" text-anchor="end">data.py</text>
+  <text x="232" y="174" font-size="16" fill="#4C5A6B">e.g. 07+35=240, answer digits reversed</text>
+
+  <!-- row 2: embeddings -->
+  <text x="176" y="228" font-size="16" font-weight="700" letter-spacing="0.08em" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" fill="#0A2942">02</text>
+  <text x="232" y="228" font-size="20" font-weight="700" fill="#0A2942">Token and position embeddings</text>
+  <text x="784" y="228" font-size="16" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" fill="#4C5A6B" text-anchor="end">model.py</text>
+  <text x="232" y="254" font-size="16" fill="#4C5A6B">vocabulary of digits, + and =</text>
+
+  <!-- row 3: blocks -->
+  <text x="176" y="308" font-size="16" font-weight="700" letter-spacing="0.08em" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" fill="#0A2942">03</text>
+  <text x="232" y="308" font-size="20" font-weight="700" fill="#0A2942">Attention and MLP blocks</text>
+  <text x="784" y="308" font-size="16" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" fill="#4C5A6B" text-anchor="end">layers.py</text>
+  <text x="232" y="334" font-size="16" fill="#4C5A6B">n_layers blocks, pre-LayerNorm, on a residual stream</text>
+
+  <!-- row 4: head -->
+  <text x="176" y="388" font-size="16" font-weight="700" letter-spacing="0.08em" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" fill="#0A2942">04</text>
+  <text x="232" y="388" font-size="20" font-weight="700" fill="#0A2942">Final LayerNorm and output head</text>
+  <text x="784" y="388" font-size="16" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" fill="#4C5A6B" text-anchor="end">model.py</text>
+  <text x="232" y="414" font-size="16" fill="#4C5A6B">a linear layer that scores the next character</text>
+
+  <!-- row 5: loss and training -->
+  <text x="176" y="468" font-size="16" font-weight="700" letter-spacing="0.08em" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" fill="#0A2942">05</text>
+  <text x="232" y="468" font-size="20" font-weight="700" fill="#0A2942">Loss on answer digits only</text>
+  <text x="784" y="468" font-size="16" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" fill="#4C5A6B" text-anchor="end">train.py</text>
+  <text x="232" y="494" font-size="16" fill="#4C5A6B">question characters are masked out of the loss</text>
+
+  <!-- focal node A: gradient check -->
+  <rect x="880" y="244" width="280" height="136" rx="6" fill="#FBEEE3" stroke="#A8481B" stroke-width="1.5"/>
+  <text x="900" y="272" font-size="16" font-weight="700" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" fill="#A8481B">gradcheck.py</text>
+  <text x="900" y="300" font-size="20" font-weight="700" fill="#14212F">Gradient check</text>
+  <text x="900" y="324" font-size="16" fill="#4C5A6B">Nudge a weight, watch the</text>
+  <text x="900" y="344" font-size="16" fill="#4C5A6B">loss move, compare with</text>
+  <text x="900" y="364" font-size="16" fill="#4C5A6B">the hand-written gradient</text>
+
+  <!-- focal node B: FLOPs check -->
+  <rect x="880" y="404" width="280" height="136" rx="6" fill="#FBEEE3" stroke="#A8481B" stroke-width="1.5"/>
+  <text x="900" y="432" font-size="16" font-weight="700" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" fill="#A8481B">flops.py</text>
+  <text x="900" y="460" font-size="20" font-weight="700" fill="#14212F">FLOPs check</text>
+  <text x="900" y="484" font-size="16" fill="#4C5A6B">Predicted speed from the</text>
+  <text x="900" y="504" font-size="16" fill="#4C5A6B">FLOPs count, printed next</text>
+  <text x="900" y="524" font-size="16" fill="#4C5A6B">to the measured speed</text>
+
+  <!-- legend strip -->
+  <line x1="40" y1="572" x2="1160" y2="572" stroke="#D5DCE5" stroke-width="1"/>
+  <text x="40" y="604" font-size="16" font-weight="700" letter-spacing="0.12em" fill="#4C5A6B">LEGEND</text>
+  <rect x="160" y="588" width="28" height="20" rx="4" fill="#FFFFFF" stroke="#77859A" stroke-width="1.5"/>
+  <text x="200" y="604" font-size="16" fill="#14212F">Model layer, top to bottom is the forward pass</text>
+  <rect x="700" y="588" width="28" height="20" rx="4" fill="#FBEEE3" stroke="#A8481B" stroke-width="1.5"/>
+  <text x="740" y="604" font-size="16" fill="#14212F">Check that runs beside the model</text>
+</svg>

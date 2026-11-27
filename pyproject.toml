@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tiny-gpt-cpu"
+version = "0.1.0"
+description = "A small GPT in NumPy that trains on a laptop CPU, checks its own gradients, and prints predicted vs measured speed."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Wilson Wu" }]
+dependencies = ["numpy>=1.24"]
+
+[project.scripts]
+tiny-gpt-cpu = "tiny_gpt.cli:main"
+
+[tool.setuptools]
+packages = ["tiny_gpt"]
